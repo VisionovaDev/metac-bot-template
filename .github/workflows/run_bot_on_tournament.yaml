@@ -1,10 +1,10 @@
-# Pianificazione registrata di nuovo il 2026-11-28 (sui fork GitHub la registra solo quando questo file cambia).
+# Dal 29/11/2026 questo processo non ha una pianificazione propria: le pianificazioni di GitHub su questo account
+# partivano di rado. Lo lancia ogni 30 minuti l'"orologio" nel repository privato hoper (lancia-bot.yml),
+# a sua volta avviato da cron-job.org. Il template originale usava: cron "7,27,47 * * * *".
 name: Forecast on new AI tournament questions
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "7,27,47 * * * *" # every 20 min, offset off the hour. Make sure to skip already-forecasted questions!
 
 # Add concurrency group to prevent parallel runs
 concurrency:
