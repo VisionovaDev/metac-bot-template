@@ -704,9 +704,11 @@ if __name__ == "__main__":
     publish_to_metaculus = True
     print_startup_banner(run_mode, will_publish=publish_to_metaculus)
 
-    # Configure the bot. The `llms=` block below is commented out to use
-    # whichever default models forecasting-tools picks based on your env vars;
-    # uncomment and edit to pin specific models.
+    # Configure the bot. Models pinned on 2026-12-02 (PIANO, decisione D35): no Anthropic models.
+    # Before: forecasting-tools 0.3.7 defaults (openrouter/anthropic/claude-opus-5.5 for forecasting,
+    # openrouter/anthropic/claude-haiku-5.5 for parsing/summaries, openrouter/perplexity/sonar-pro for research).
+    # Now: DeepSeek V4 Pro forecasts, DeepSeek V4 Flash parses and summarizes; research stays on Perplexity
+    # Sonar Pro because DeepSeek cannot search the web by itself.
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=5,
@@ -715,17 +717,17 @@ if __name__ == "__main__":
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
-        # llms={
-        #     "default": GeneralLlm(
-        #         model="openrouter/openai/gpt-4o",
-        #         temperature=0.3,
-        #         timeout=40,
-        #         allowed_tries=2,
-        #     ),
-        #     "summarizer": "openai/gpt-4o-mini",
-        #     "researcher": "asknews/news-summaries",
-        #     "parser": "openai/gpt-4o-mini",
-        # },
+        llms={
+            "default": GeneralLlm(
+                model="openrouter/deepseek/deepseek-v4-pro",
+                temperature=0.3,
+                timeout=180,
+                allowed_tries=2,
+            ),
+            "summarizer": "openrouter/deepseek/deepseek-v4-flash",
+            "researcher": "openrouter/perplexity/sonar-pro",
+            "parser": "openrouter/deepseek/deepseek-v4-flash",
+        },
     )
 
     # Per-mode tournament URL shown in the summary banner footer. These
